@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大模型使用技巧 · 实战手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#222d2c;font:17px/1.85 system-ui,"Microsoft YaHei",sans-serif}
+header,main,footer{max-width:990px;margin:auto;padding:0 6%}header,nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}header{padding-block:22px;border-bottom:1px solid #d4dbd6;font-size:15px}
+a,summary,small{color:#08695d}a{text-underline-offset:5px}nav a{text-decoration:none}
+section{padding:42px 0;border-bottom:1px solid #d4dbd6}small{font-weight:650;letter-spacing:2px}h1,h2,h3{line-height:1.4;margin:12px 0}h1{font-size:clamp(28px,5vw,42px);letter-spacing:-1px}h2{font-size:27px}h3{font-size:19px}
+table{width:100%;border-collapse:collapse;margin:24px 0;background:white}td,th{padding:9px 18px;border-bottom:1px solid #dde2de;text-align:left}th{background:#e3eee9}td:first-child{font-family:monospace}
+details,article{margin:16px 0;padding:16px 20px;background:white;border:1px solid #d4dbd6;border-radius:9px}summary{font-weight:bold;cursor:pointer}blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid #117568;background:#eef5f0}code{overflow-wrap:anywhere}button{cursor:pointer;background:#09665b;color:white;border:0;border-radius:6px;padding:8px 16px;font:inherit;font-size:14px}footer{padding-block:30px;font-size:15px}
+</style>
+<header><b>大模型使用技巧</b><nav><a href="#lesson">第一课</a><a href="#prompts">提问模板</a><a href="#files">练习资料</a></nav></header>
+<main>
+<section id="lesson">
+<small>实战手册　/　01　 ·　约 10 分钟</small>
+<h1>让 AI 找出你没想到的问题</h1>
+<p>同事想按编号查询房型。你准备让 AI 把下面的清单导入 Redis。先看看数据里有什么地方需要你做决定。</p>
+<table><thead><tr><th>房型编号</th><th>房型名称</th></tr></thead><tbody>
+<tr><td>001</td><td>豪华大床房</td></tr>
+<tr><td>002</td><td>标准双床房</td></tr>
+<tr><td>001</td><td>景观大床房</td></tr>
+</tbody></table>
+<h3>编号 001 出现两次，如果按编号查询，你希望查到哪个名字，为什么？</h3>
+<details><summary>想好后，看看三种选择</summary>
+<p>保留第一条会查到“豪华大床房”。如果后来的记录是一次更名，保留最后一条会查到“景观大床房”。如果没有证据判断哪条准确，可以暂停导入，请负责人核对。</p>
+<p>试着把下面这段话和样例一起发给 AI。</p>
+<blockquote>我要把 rooms.json 批量放进 Redis，供同事按房型编号查询。请先检查样例，找出哪些业务规则还没定。用样例说明不同选择会产生什么结果。先不写代码。</blockquote>
+</details>
+<details><summary>动手验证 · 看数量，也看名字</summary>
+<p>下载下方两个练习文件，放在同一练习文件夹。在该目录打开 PowerShell，执行 <code>python .\demo.py</code>。需要 Python 3，脚本只在内存中模拟存取，退出后数据消失。</p>
+<p>脚本保留第一条，跳过并报告重复编号。预期读入 3 条、存入 2 条、跳过 1 条。还要查验 <code>room:001</code> 对应“豪华大床房”。这只能验证样例逻辑，无法验证真实 Redis 的速度。</p>
+<p>换一道题试试。复制 rooms.json 为 copy.json，把最后一条移到最前面，保留合法的 JSON 格式。先猜查到的名字，再运行 <code>python .\demo.py copy.json</code>。</p>
+</details>
+</section>
+<section id="prompts"><small>随用随查　/　03 个模板</small><h2>怎么向 AI 提问</h2>
+<article><h3>不知道有哪些技术可用</h3><p>我想让【谁】在【场景】完成【目标】。数据量是【数量】，最担心【风险】。请先找出影响方案的关键问题，再给出最简单的可行做法和另一种可选做法。用一个小例子解释各自的代价，以及什么情况下值得换方案。先讨论，不执行。</p><button>复制模板</button></article>
+<article><h3>边做边学</h3><p>请用 3 条虚构数据演示【技术】。先让我猜结果，再解释关键步骤。只在当前学习目录操作，不联网、不调用付费接口。遇到新术语，用一句白话和一个例子解释。</p><button>复制模板</button></article>
+<article><h3>验证模型的回答</h3><p>请把刚才的结论分成已验证事实、假设和待确认事项。设计一个能推翻结论的反例，给出预期结果，再用最小测试核对。区分实际运行结果和推测。</p><button>复制模板</button></article>
+</section>
+<section id="files"><small>离线练习</small><h2>练习资料</h2>
+<p><a download href="rooms.json">虚构房型数据</a>　<a download href="demo.py">Python 脚本</a>　<a download href="01-从需求到批处理.md">第一课全文</a>　<a download href="提问模板.md">模板原文</a></p>
+<p>复盘时记下三件事。今天想解决什么？AI 提出了什么新方法？怎样证明它有效？</p></section>
+</main><footer>大模型使用技巧　·　<a href="#lesson">回到第一课</a></footer>
+<script>
+for(const button of document.querySelectorAll('button')){
+ button.onclick=async()=>{
+ const p=button.previousElementSibling;
+ try{await navigator.clipboard.writeText(p.innerText);button.textContent='已复制'}
+ catch{getSelection().selectAllChildren(p);button.textContent='已选中，请手动复制'}
+ setTimeout(()=>button.textContent='复制模板',2500)
+ }
+}
+</script>
+</html>
+
