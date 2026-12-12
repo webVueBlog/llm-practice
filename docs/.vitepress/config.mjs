@@ -16,6 +16,13 @@ export default defineConfig({
     outline:{label:'本节内容'}, docFooter:{prev:'上一节',next:'下一节'},
     sidebarMenuLabel:'课程目录',returnToTopLabel:'回到顶部',darkModeSwitchLabel:'切换主题',
     socialLinks:[{icon:'github',link:'https://github.com/webVueBlog/llm-practice'}],
-    search:{provider:'local',options:{translations:{button:{buttonText:'搜索课程',buttonAriaLabel:'搜索课程'},modal:{noResultsText:'没有找到相关内容',resetButtonTitle:'清空搜索',footer:{selectText:'选择',navigateText:'切换',closeText:'关闭'}}}}}
+    search:{provider:'local',options:{
+      // Index each possible Chinese word start for MiniSearch's prefix queries.
+      miniSearch:{options:{tokenize(text) {
+        return (text.match(/[\p{L}\p{N}]+/gu) || []).flatMap(word =>
+          [word, ...Array.from(word.matchAll(/\p{Script=Han}/gu))
+            .filter(m => m.index > 0).map(m => word.slice(m.index))])
+      }}},
+      translations:{button:{buttonText:'搜索课程',buttonAriaLabel:'搜索课程'},modal:{noResultsText:'没有找到相关内容',resetButtonTitle:'清空搜索',footer:{selectText:'选择',navigateText:'切换',closeText:'关闭'}}}}}
   }
 })
