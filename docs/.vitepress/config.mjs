@@ -2,7 +2,7 @@ import { defineConfig } from 'vitepress'
 const lessons = [
   ['基础认知','从目标出发，发现未知方案','start'],
   ['提问技巧','让 AI 追问关键条件','ask'],
-  ['实战案例','百万条数据怎么写得更快','batch'],
+  ['实战案例','过亿条数据，如何提高写入效率','batch'],
   ['开源项目','从 README 判断是否适用','github'],
   ['AI 进阶','区分 MCP、Skill 和 Agent','tools'],
   ['提示词与最佳实践','用反例检验 AI 的结论','prompts']
