@@ -8,7 +8,7 @@
 | --- | --- |
 | 基础认知 | [说不出技术名，怎么找方案？](docs/start.md) |
 | 提问技巧 | [让 AI 先问对问题](docs/ask.md) |
-| 实战案例 | [百万条数据怎么写得更快？](docs/batch.md) |
+| 实战案例 | [过亿条数据，如何提高写入效率？](docs/batch.md) |
 | 开源项目 | [从 README 判断项目是否适用](docs/github.md) |
 | AI 进阶 | [区分 MCP、Skill 和 Agent](docs/tools.md) |
 | 提示词与最佳实践 | [用反例检验 AI 的结论](docs/prompts.md) |
