@@ -1,0 +1,28 @@
+:root{--vp-c-brand-1:#304cc4;--vp-c-brand-2:#263da7;--vp-c-brand-3:#304cc4;--vp-c-text-1:#182443;--vp-c-bg:#fcfcfa;--vp-font-family-base:Inter,"PingFang SC","Microsoft YaHei",sans-serif}
+.dark{--vp-c-brand-1:#a9bcff;--vp-c-brand-2:#91a7ff;--vp-c-text-1:#edf1ff;--vp-c-bg:#181b24}
+.vp-doc p,.vp-doc li{line-height:1.95}
+.vp-doc h2{margin-top:34px}
+.vp-doc div[class*=language-] pre{white-space:pre-wrap;overflow-wrap:anywhere;padding-right:32px}
+.vp-doc div[class*=language-] code{min-width:0}
+.VPNavBarTitle .title{font-weight:750;letter-spacing:.04em}
+.atlas{max-width:1152px;margin:auto;padding:54px 36px 80px}
+.intro{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.kicker,.num{color:var(--vp-c-brand-1);font-weight:700;font-size:14px;letter-spacing:.08em}
+.intro h1{font-size:clamp(34px,4.3vw,58px);font-weight:800;line-height:1.22;letter-spacing:-.035em;margin:18px 0}
+.intro h1 em{font-style:normal;color:var(--vp-c-brand-1)}
+.intro p,.chapter p{color:var(--vp-c-text-2);line-height:1.8}
+.go{display:inline-block;margin-top:25px;border-radius:10px;background:#304cc4;color:white!important;font-weight:650;padding:12px 22px}
+.go:hover{background:#213998}
+.sample{background:#19274b;color:#f8faff;padding:32px;border-radius:20px;box-shadow:0 14px 34px #10265413}
+.sample b{color:#bdcdfc;font-size:14px;font-weight:600}
+.sample p{color:#f6f8ff;margin:10px 0 0;font-size:17px}
+.sample hr{border:0;border-top:1px solid #405074;margin:22px 0}
+.atlas h2{font-size:22px;font-weight:700;margin:54px 0 20px}
+.chapters{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.chapter{display:block;border:1px solid var(--vp-c-divider);border-radius:14px;padding:22px;background:var(--vp-c-bg)}
+.chapter:hover,.chapter:focus-visible{border-color:var(--vp-c-brand-1);background:var(--vp-c-brand-soft)}
+.num{display:flex;justify-content:space-between}
+.chapter h3{font-size:19px;font-weight:700;margin:12px 0 6px;line-height:1.5}
+.chapter p{font-size:15px}
+@media(max-width:900px){.chapters{grid-template-columns:repeat(2,1fr)}.intro{gap:24px}.sample{padding:22px}}
+@media(max-width:720px){.atlas{padding:30px 22px 55px}.intro,.chapters{grid-template-columns:1fr}.intro h1{font-size:36px}.sample p{font-size:15px}.atlas h2{margin-top:30px}.chapter{padding:18px}}
